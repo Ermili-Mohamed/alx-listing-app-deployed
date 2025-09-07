@@ -18,7 +18,7 @@ export default function PropertyDetailPage() {
    try {
     setLoading(true);
     setError(null);
-    const response = await axios.get(`/api/properties/${id}`);
+    const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/properties/${id}`);
     setProperty(response.data);
    } catch (error) {
     console.error("Error fetching property details:", error);
@@ -74,7 +74,7 @@ export default function PropertyDetailPage() {
     <div className="text-center">
      <div className="text-gray-400 text-6xl mb-4">🏠</div>
      <h2 className="text-2xl font-semibold text-gray-800 mb-2">Property Not Found</h2>
-     <p className="text-gray-600 mb-4">The property you're looking for doesn't exist or has been removed.</p>
+     <p className="text-gray-600 mb-4">The property you&apos;re looking for doesn&apos;t exist or has been removed.</p>
      <button
       onClick={() => router.push('/')}
       className="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition-colors duration-200"

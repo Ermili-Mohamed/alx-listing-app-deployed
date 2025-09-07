@@ -16,7 +16,7 @@ const ReviewSection: React.FC<ReviewSectionProps> = ({ propertyId }) => {
       try {
         setLoading(true);
         setError(null);
-        const response = await axios.get(`/api/properties/${propertyId}/reviews`);
+        const response = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/api/properties/${propertyId}/reviews`);
         setReviews(response.data);
       } catch (error) {
         console.error("Error fetching reviews:", error);
@@ -43,9 +43,8 @@ const ReviewSection: React.FC<ReviewSectionProps> = ({ propertyId }) => {
     return Array.from({ length: 5 }, (_, index) => (
       <span
         key={index}
-        className={`text-xl ${
-          index < rating ? 'text-yellow-500' : 'text-gray-300'
-        }`}
+        className={`text-xl ${index < rating ? 'text-yellow-500' : 'text-gray-300'
+          }`}
       >
         ★
       </span>
@@ -70,7 +69,7 @@ const ReviewSection: React.FC<ReviewSectionProps> = ({ propertyId }) => {
         <h3 className="text-lg font-semibold text-gray-800 mb-4">Guest Reviews</h3>
         <div className="text-center py-8">
           <p className="text-red-500 mb-2">{error}</p>
-          <button 
+          <button
             onClick={() => window.location.reload()}
             className="text-blue-600 hover:text-blue-800 underline"
           >
@@ -97,7 +96,7 @@ const ReviewSection: React.FC<ReviewSectionProps> = ({ propertyId }) => {
       <h3 className="text-lg font-semibold text-gray-800 mb-4">
         Guest Reviews ({reviews.length})
       </h3>
-      
+
       <div className="space-y-6">
         {reviews.map((review) => (
           <div key={review.id} className="border-b border-gray-200 pb-6 last:border-b-0">
@@ -114,7 +113,7 @@ const ReviewSection: React.FC<ReviewSectionProps> = ({ propertyId }) => {
                   }}
                 />
               </div>
-              
+
               {/* Review Content */}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between mb-2">
@@ -125,7 +124,7 @@ const ReviewSection: React.FC<ReviewSectionProps> = ({ propertyId }) => {
                     {formatDate(review.date)}
                   </span>
                 </div>
-                
+
                 {/* Rating Stars */}
                 <div className="flex items-center mb-3">
                   {renderStars(review.rating)}
@@ -133,7 +132,7 @@ const ReviewSection: React.FC<ReviewSectionProps> = ({ propertyId }) => {
                     {review.rating}/5
                   </span>
                 </div>
-                
+
                 {/* Review Comment */}
                 <p className="text-gray-700 leading-relaxed">
                   {review.comment}
